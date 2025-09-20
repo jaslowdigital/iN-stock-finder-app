@@ -18,7 +18,7 @@ import {
   categories
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, like, and, sql, desc } from "drizzle-orm";
+import { eq, like, and, sql, desc, ilike } from "drizzle-orm";
 
 export interface IStorage {
   // Store methods
@@ -1139,16 +1139,33 @@ export class DatabaseStorage implements IStorage {
       const insertedProducts = await db.insert(products).values(productsData).returning();
       console.log(`Seeded ${insertedProducts.length} products`);
 
-      // Seed inventory
+      // Seed inventory - only add products to appropriate store types
       const inventoryData = [];
+      const groceryStoreKeywords = ["walmart", "kroger", "safeway", "whole foods", "publix", "h-e-b", "jewel", "mariano", "qfc", "winn-dixie", "stop & shop", "star market", "key food"];
+      const electronicsStoreKeywords = ["best buy", "target", "apple", "micro center", "gamestop"];
+      
       for (const store of insertedStores) {
+        const storeNameLower = store.name.toLowerCase();
+        const isGroceryStore = groceryStoreKeywords.some(keyword => storeNameLower.includes(keyword));
+        const isElectronicsStore = electronicsStoreKeywords.some(keyword => storeNameLower.includes(keyword));
+        
         for (const product of insertedProducts) {
-          inventoryData.push({
-            storeId: store.id,
-            productId: product.id,
-            quantity: Math.floor(Math.random() * 10) + 1,
-            status: Math.random() > 0.3 ? "in-stock" : Math.random() > 0.5 ? "low-stock" : "out-of-stock"
-          });
+          // Only add products to compatible store types
+          let shouldAddProduct = false;
+          if (product.category === "Grocery" && isGroceryStore) {
+            shouldAddProduct = true;
+          } else if (product.category === "Electronics" && isElectronicsStore) {
+            shouldAddProduct = true;
+          }
+          
+          if (shouldAddProduct) {
+            inventoryData.push({
+              storeId: store.id,
+              productId: product.id,
+              quantity: Math.floor(Math.random() * 10) + 1,
+              status: Math.random() > 0.3 ? "in-stock" : Math.random() > 0.5 ? "low-stock" : "out-of-stock"
+            });
+          }
         }
       }
 
@@ -1269,8 +1286,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async searchProducts(query: string, category?: string): Promise<ProductWithAvailability[]> {
-    const whereClause = category 
-      ? and(like(products.name, `%${query}%`), eq(products.category, category))
+    let categoryClause;
+    if (category && category !== "all") {
+      // Convert slug to proper case (e.g. "grocery" -> "Grocery")
+      const properCaseCategory = category.charAt(0).toUpperCase() + category.slice(1);
+      categoryClause = ilike(products.category, properCaseCategory);
+    }
+
+    const whereClause = category && category !== "all"
+      ? and(like(products.name, `%${query}%`), categoryClause)
       : like(products.name, `%${query}%`);
 
     const matchingProducts = await db
