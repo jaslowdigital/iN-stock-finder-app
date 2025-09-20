@@ -76,11 +76,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { qrCode } = req.params;
       const { lat, lng, radius = "50" } = req.query;
       
+      // Validate required lat/lng parameters
+      if (!lat || !lng) {
+        return res.status(400).json({ message: "Missing required parameters: lat and lng" });
+      }
+      
+      const latitude = parseFloat(lat as string);
+      const longitude = parseFloat(lng as string);
+      const radiusKm = parseFloat(radius as string);
+      
+      // Validate numeric values
+      if (isNaN(latitude) || isNaN(longitude) || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+        return res.status(400).json({ message: "Invalid coordinates: lat must be between -90 and 90, lng must be between -180 and 180" });
+      }
+      
+      if (isNaN(radiusKm) || radiusKm <= 0) {
+        return res.status(400).json({ message: "Invalid radius: must be a positive number" });
+      }
+      
       const product = await storage.getProductByQRCode(
         qrCode,
-        parseFloat(lat as string),
-        parseFloat(lng as string),
-        parseFloat(radius as string)
+        latitude,
+        longitude,
+        radiusKm
       );
       
       if (!product) {
