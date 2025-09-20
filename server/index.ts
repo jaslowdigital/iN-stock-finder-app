@@ -1,8 +1,24 @@
 import express, { type Request, Response, NextFunction } from "express";
+import cors from "cors";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
+
+// CORS configuration for mobile app support
+app.use(cors({
+  origin: process.env.NODE_ENV === 'development' ? true : [
+    'http://localhost:3000',  // Web app development
+    'http://localhost:8081',  // Expo development server
+    'exp://localhost:8081',   // Expo development protocol
+    /^https:\/\/.*\.exp\.direct$/,  // Expo development tunnels
+    /^https:\/\/.*\.ngrok\.io$/,    // ngrok tunnels for testing
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 

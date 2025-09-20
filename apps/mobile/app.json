@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "StockFinder",
+    "slug": "stockfinder",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.stockfinder.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "StockFinder needs access to your camera to scan product QR codes and find availability at nearby stores.",
+        "NSLocationWhenInUseUsageDescription": "StockFinder needs your location to find stores near you and show product availability."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.stockfinder.app",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "stockfinder",
+    "plugins": [
+      [
+        "expo-barcode-scanner",
+        {
+          "cameraPermission": "Allow StockFinder to access camera to scan product QR codes."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow StockFinder to use your location to find nearby stores."
+        }
+      ]
+    ]
+  }
+}
