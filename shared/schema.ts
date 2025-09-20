@@ -27,6 +27,7 @@ export const products = pgTable("products", {
   rating: decimal("rating", { precision: 3, scale: 2 }).default("0"),
   reviewCount: integer("review_count").default(0),
   sku: text("sku").unique(),
+  qrCode: text("qr_code").unique(),
 });
 
 export const storeInventory = pgTable("store_inventory", {

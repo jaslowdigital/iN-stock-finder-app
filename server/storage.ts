@@ -33,6 +33,7 @@ export interface IStorage {
   createProduct(product: InsertProduct): Promise<Product>;
   searchProducts(query: string, category?: string): Promise<ProductWithAvailability[]>;
   getProductsByCategory(category: string): Promise<Product[]>;
+  getProductByQRCode(qrCode: string, latitude: number, longitude: number, radiusKm?: number): Promise<ProductWithAvailability | null>;
 
   // Inventory methods
   getStoreInventory(storeId: string): Promise<StoreInventory[]>;
@@ -710,7 +711,8 @@ export class DatabaseStorage implements IStorage {
           imageUrl: "/images/iphone-15-pro.jpg",
           rating: "4.8",
           reviewCount: 1247,
-          sku: "IPHONE15PRO128"
+          sku: "IPHONE15PRO128",
+          qrCode: "IPHONE15PRO128-QR"
         },
         {
           name: "ASUS ROG Strix Gaming Laptop",
@@ -720,7 +722,8 @@ export class DatabaseStorage implements IStorage {
           imageUrl: "/images/asus-rog.jpg",
           rating: "4.6",
           reviewCount: 892,
-          sku: "ASUSROG15"
+          sku: "ASUSROG15",
+          qrCode: "ASUSROG15-QR"
         }
       ];
 
@@ -990,6 +993,56 @@ export class DatabaseStorage implements IStorage {
   async createCategory(category: InsertCategory): Promise<Category> {
     const [newCategory] = await db.insert(categories).values(category).returning();
     return newCategory;
+  }
+
+  async getProductByQRCode(qrCode: string, latitude: number, longitude: number, radiusKm: number = 50): Promise<ProductWithAvailability | null> {
+    // First, find the product by QR code
+    const productResult = await db.select().from(products).where(eq(products.qrCode, qrCode));
+    
+    if (productResult.length === 0) {
+      return null;
+    }
+
+    const product = productResult[0];
+
+    // Get nearby stores with this product using the existing searchProducts logic
+    // Calculate distance and filter stores within radius
+    const nearbyStores = await db.select({
+      store: stores,
+      inventory: storeInventory,
+      distance: sql<number>`
+        (6371 * acos(cos(radians(${latitude})) * cos(radians(${stores.latitude}::float)) 
+        * cos(radians(${stores.longitude}::float) - radians(${longitude})) 
+        + sin(radians(${latitude})) * sin(radians(${stores.latitude}::float))))`.as("distance")
+    })
+    .from(stores)
+    .innerJoin(storeInventory, eq(stores.id, storeInventory.storeId))
+    .where(
+      and(
+        eq(storeInventory.productId, product.id),
+        sql`(6371 * acos(cos(radians(${latitude})) * cos(radians(${stores.latitude}::float)) 
+        * cos(radians(${stores.longitude}::float) - radians(${longitude})) 
+        + sin(radians(${latitude})) * sin(radians(${stores.latitude}::float)))) <= ${radiusKm}`
+      )
+    )
+    .orderBy(sql`distance`);
+
+    // Get recent stock reports for this product
+    const recentReports = await db.select()
+      .from(stockReports)
+      .where(eq(stockReports.productId, product.id))
+      .orderBy(desc(stockReports.createdAt))
+      .limit(5);
+
+    return {
+      ...product,
+      stores: nearbyStores.map(row => ({
+        ...row.store,
+        inventory: row.inventory,
+        distance: row.distance
+      })),
+      recentReports
+    };
   }
 }
 

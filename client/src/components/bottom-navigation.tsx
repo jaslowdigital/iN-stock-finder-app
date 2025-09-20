@@ -1,5 +1,5 @@
 import { useLocation } from "wouter";
-import { Search, Map, Heart, BarChart3, User } from "lucide-react";
+import { Search, Map, Heart, BarChart3, User, QrCode } from "lucide-react";
 
 interface BottomNavigationProps {
   currentPage: string;
@@ -10,10 +10,10 @@ export default function BottomNavigation({ currentPage }: BottomNavigationProps)
 
   const navItems = [
     { id: "search", label: "Search", icon: Search, path: "/" },
+    { id: "scanner", label: "Scan", icon: QrCode, path: "/scanner" },
     { id: "map", label: "Map", icon: Map, path: "/map" },
     { id: "favorites", label: "Saved", icon: Heart, path: "/favorites" },
     { id: "reports", label: "Reports", icon: BarChart3, path: "/reports" },
-    { id: "profile", label: "Profile", icon: User, path: "/profile" },
   ];
 
   return (

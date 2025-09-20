@@ -70,6 +70,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Search product by QR code
+  app.get("/api/products/qr/:qrCode", async (req, res) => {
+    try {
+      const { qrCode } = req.params;
+      const { lat, lng, radius = "50" } = req.query;
+      
+      const product = await storage.getProductByQRCode(
+        qrCode,
+        parseFloat(lat as string),
+        parseFloat(lng as string),
+        parseFloat(radius as string)
+      );
+      
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+      
+      res.json(product);
+    } catch (error) {
+      console.error("QR search error:", error);
+      res.status(500).json({ message: "Failed to search product by QR code" });
+    }
+  });
+
   // Get nearby stores
   app.get("/api/stores/nearby", async (req, res) => {
     try {

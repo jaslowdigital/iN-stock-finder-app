@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LocationProvider } from "@/contexts/location-context";
 import Home from "@/pages/home";
 import Map from "@/pages/map";
+import QRScannerPage from "@/pages/qr-scanner";
 import Favorites from "@/pages/favorites";
 import Reports from "@/pages/reports";
 import Profile from "@/pages/profile";
@@ -15,6 +16,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/scanner" component={QRScannerPage} />
       <Route path="/map" component={Map} />
       <Route path="/favorites" component={Favorites} />
       <Route path="/reports" component={Reports} />
