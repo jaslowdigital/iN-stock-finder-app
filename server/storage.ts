@@ -10,9 +10,15 @@ import {
   type InsertStockReport,
   type InsertCategory,
   type ProductWithAvailability,
-  type StoreWithInventory
+  type StoreWithInventory,
+  stores,
+  products,
+  storeInventory,
+  stockReports,
+  categories
 } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { db } from "./db";
+import { eq, like, and, sql, desc } from "drizzle-orm";
 
 export interface IStorage {
   // Store methods
@@ -44,402 +50,395 @@ export interface IStorage {
   createCategory(category: InsertCategory): Promise<Category>;
 }
 
-export class MemStorage implements IStorage {
-  private stores: Map<string, Store> = new Map();
-  private products: Map<string, Product> = new Map();
-  private inventory: Map<string, StoreInventory> = new Map();
-  private stockReports: Map<string, StockReport> = new Map();
-  private categories: Map<string, Category> = new Map();
-
+export class DatabaseStorage implements IStorage {
   constructor() {
-    this.seedData();
+    this.initializeData();
   }
 
-  private seedData() {
-    // Seed categories
-    const categoriesData = [
-      { name: "Electronics", slug: "electronics" },
-      { name: "Clothing", slug: "clothing" },
-      { name: "Home & Garden", slug: "home" },
-      { name: "Sports", slug: "sports" },
-      { name: "Toys", slug: "toys" },
-      { name: "Grocery", slug: "grocery" }
-    ];
-
-    categoriesData.forEach(cat => {
-      const category: Category = { id: randomUUID(), ...cat };
-      this.categories.set(category.id, category);
-    });
-
-    // Seed stores
-    const storesData = [
-      {
-        name: "Best Buy - Union Square",
-        address: "845 Market St",
-        city: "San Francisco",
-        state: "CA",
-        zipCode: "94103",
-        phone: "(415) 555-0123",
-        latitude: "37.7849",
-        longitude: "-122.4063",
-        hours: {
-          monday: "10:00-21:00",
-          tuesday: "10:00-21:00",
-          wednesday: "10:00-21:00",
-          thursday: "10:00-21:00",
-          friday: "10:00-21:00",
-          saturday: "10:00-21:00",
-          sunday: "11:00-19:00"
-        },
-        isOpen: true
-      },
-      {
-        name: "Apple Store - Stockton",
-        address: "300 Post St",
-        city: "San Francisco",
-        state: "CA",
-        zipCode: "94108",
-        phone: "(415) 555-0156",
-        latitude: "37.7879",
-        longitude: "-122.4075",
-        hours: {
-          monday: "10:00-20:00",
-          tuesday: "10:00-20:00",
-          wednesday: "10:00-20:00",
-          thursday: "10:00-20:00",
-          friday: "10:00-20:00",
-          saturday: "10:00-20:00",
-          sunday: "11:00-18:00"
-        },
-        isOpen: true
-      },
-      {
-        name: "Target - SOMA",
-        address: "789 Mission St",
-        city: "San Francisco",
-        state: "CA",
-        zipCode: "94103",
-        phone: "(415) 555-0189",
-        latitude: "37.7854",
-        longitude: "-122.4056",
-        hours: {
-          monday: "08:00-22:00",
-          tuesday: "08:00-22:00",
-          wednesday: "08:00-22:00",
-          thursday: "08:00-22:00",
-          friday: "08:00-22:00",
-          saturday: "08:00-22:00",
-          sunday: "08:00-21:00"
-        },
-        isOpen: true
-      }
-    ];
-
-    storesData.forEach(store => {
-      const storeEntity: Store = { 
-        id: randomUUID(), 
-        ...store,
-        isOpen: store.isOpen ?? true 
-      };
-      this.stores.set(storeEntity.id, storeEntity);
-    });
-
-    // Seed products
-    const productsData = [
-      {
-        name: "iPhone 15 Pro 128GB",
-        description: "Latest iPhone with titanium design and advanced camera system",
-        category: "electronics",
-        price: "999.00",
-        imageUrl: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-        rating: "4.8",
-        reviewCount: 1200,
-        sku: "IPHONE15PRO128"
-      },
-      {
-        name: "ASUS ROG Strix Gaming Laptop",
-        description: "High-performance gaming laptop with RTX 4060 and 16GB RAM",
-        category: "electronics",
-        price: "1299.99",
-        imageUrl: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-        rating: "4.3",
-        reviewCount: 856,
-        sku: "ASUSROGSTRIX"
-      }
-    ];
-
-    const storeIds = Array.from(this.stores.keys());
+  private async initializeData() {
+    // Check if we have any data
+    const existingStores = await db.select().from(stores).limit(1);
     
-    productsData.forEach(product => {
-      const productEntity: Product = { 
-        id: randomUUID(), 
-        ...product,
-        description: product.description ?? null,
-        imageUrl: product.imageUrl ?? null,
-        rating: product.rating ?? "0",
-        reviewCount: product.reviewCount ?? 0,
-        sku: product.sku ?? null
-      };
-      this.products.set(productEntity.id, productEntity);
+    if (existingStores.length === 0) {
+      await this.seedData();
+    }
+  }
 
-      // Add inventory for each store
-      storeIds.forEach((storeId, index) => {
-        const quantity = Math.floor(Math.random() * 10);
-        let status: string;
-        if (quantity === 0) status = "out-of-stock";
-        else if (quantity <= 2) status = "low-stock";
-        else status = "in-stock";
+  private async seedData() {
+    console.log("Seeding database with initial data...");
 
-        const inventoryItem: StoreInventory = {
-          id: randomUUID(),
-          storeId,
-          productId: productEntity.id,
-          quantity,
-          status,
-          lastUpdated: new Date()
-        };
-        this.inventory.set(inventoryItem.id, inventoryItem);
-      });
-    });
+    try {
+      // Seed categories first
+      const categoriesData = [
+        { name: "Electronics", slug: "electronics" },
+        { name: "Clothing", slug: "clothing" },
+        { name: "Home & Garden", slug: "home" },
+        { name: "Sports", slug: "sports" },
+        { name: "Toys", slug: "toys" },
+        { name: "Grocery", slug: "grocery" }
+      ];
 
-    // Seed some stock reports
-    const reportsData = [
-      {
-        storeId: storeIds[0],
-        productId: Array.from(this.products.keys())[0],
-        reportedBy: "Sarah M.",
-        status: "in-stock",
-        content: "Confirmed iPhone 15 Pro in stock at Best Buy Union Square - just picked one up!",
-        isVerified: true,
-        upvotes: 12
-      },
-      {
-        storeId: storeIds[2],
-        productId: Array.from(this.products.keys())[1],
-        reportedBy: "Mike D.",
-        status: "out-of-stock",
-        content: "Target SOMA is out of gaming laptops - employee said next shipment Tuesday",
-        isVerified: false,
-        upvotes: 8
+      const insertedCategories = await db.insert(categories).values(categoriesData).returning();
+      console.log(`Seeded ${insertedCategories.length} categories`);
+
+      // Seed stores
+      const storesData = [
+        {
+          name: "Best Buy - Union Square",
+          address: "845 Market St",
+          city: "San Francisco",
+          state: "CA",
+          zipCode: "94103",
+          phone: "(415) 555-0123",
+          latitude: "37.7849",
+          longitude: "-122.4063",
+          hours: {
+            monday: "10:00-21:00",
+            tuesday: "10:00-21:00",
+            wednesday: "10:00-21:00",
+            thursday: "10:00-21:00",
+            friday: "10:00-21:00",
+            saturday: "10:00-21:00",
+            sunday: "11:00-19:00"
+          },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Stockton",
+          address: "300 Post St",
+          city: "San Francisco",
+          state: "CA",
+          zipCode: "94108",
+          phone: "(415) 555-0156",
+          latitude: "37.7879",
+          longitude: "-122.4075",
+          hours: {
+            monday: "10:00-20:00",
+            tuesday: "10:00-20:00",
+            wednesday: "10:00-20:00",
+            thursday: "10:00-20:00",
+            friday: "10:00-20:00",
+            saturday: "10:00-20:00",
+            sunday: "11:00-18:00"
+          },
+          isOpen: true
+        },
+        {
+          name: "Target - SOMA",
+          address: "789 Mission St",
+          city: "San Francisco",
+          state: "CA",
+          zipCode: "94103",
+          phone: "(415) 555-0189",
+          latitude: "37.7854",
+          longitude: "-122.4056",
+          hours: {
+            monday: "08:00-22:00",
+            tuesday: "08:00-22:00",
+            wednesday: "08:00-22:00",
+            thursday: "08:00-22:00",
+            friday: "08:00-22:00",
+            saturday: "08:00-22:00",
+            sunday: "08:00-21:00"
+          },
+          isOpen: true
+        }
+      ];
+
+      const insertedStores = await db.insert(stores).values(storesData).returning();
+      console.log(`Seeded ${insertedStores.length} stores`);
+
+      // Seed products
+      const productsData = [
+        {
+          name: "iPhone 15 Pro 128GB",
+          description: "Latest iPhone with A17 Pro chip, titanium design, and advanced camera system",
+          category: "Electronics",
+          price: "999.00",
+          imageUrl: "/images/iphone-15-pro.jpg",
+          rating: "4.8",
+          reviewCount: 1247,
+          sku: "IPHONE15PRO128"
+        },
+        {
+          name: "ASUS ROG Strix Gaming Laptop",
+          description: "High-performance gaming laptop with RTX 4060 and Intel i7 processor",
+          category: "Electronics",
+          price: "1299.99",
+          imageUrl: "/images/asus-rog.jpg",
+          rating: "4.6",
+          reviewCount: 892,
+          sku: "ASUSROG15"
+        }
+      ];
+
+      const insertedProducts = await db.insert(products).values(productsData).returning();
+      console.log(`Seeded ${insertedProducts.length} products`);
+
+      // Seed inventory
+      const inventoryData = [];
+      for (const store of insertedStores) {
+        for (const product of insertedProducts) {
+          inventoryData.push({
+            storeId: store.id,
+            productId: product.id,
+            quantity: Math.floor(Math.random() * 10) + 1,
+            status: Math.random() > 0.3 ? "in-stock" : Math.random() > 0.5 ? "low-stock" : "out-of-stock"
+          });
+        }
       }
-    ];
 
-    reportsData.forEach(report => {
-      const reportEntity: StockReport = {
-        id: randomUUID(),
-        ...report,
-        createdAt: new Date()
-      };
-      this.stockReports.set(reportEntity.id, reportEntity);
-    });
+      const insertedInventory = await db.insert(storeInventory).values(inventoryData).returning();
+      console.log(`Seeded ${insertedInventory.length} inventory items`);
+
+      // Seed stock reports
+      const reportsData = [
+        {
+          storeId: insertedStores[0].id,
+          productId: insertedProducts[0].id,
+          reportedBy: "Sarah M.",
+          status: "in-stock",
+          content: "Just picked one up! They have about 5-6 units left on display",
+          isVerified: true,
+          upvotes: 12
+        },
+        {
+          storeId: insertedStores[1].id,
+          productId: insertedProducts[1].id,
+          reportedBy: "Mike D.",
+          status: "out-of-stock",
+          content: "Target SOMA is out of gaming laptops - employee said next shipment Tuesday",
+          isVerified: false,
+          upvotes: 8
+        }
+      ];
+
+      const insertedReports = await db.insert(stockReports).values(reportsData).returning();
+      console.log(`Seeded ${insertedReports.length} stock reports`);
+
+      console.log("Database seeding completed successfully!");
+    } catch (error) {
+      console.error("Error seeding database:", error);
+      throw error;
+    }
+  }
+
+  async getStores(): Promise<Store[]> {
+    return await db.select().from(stores);
+  }
+
+  async getStore(id: string): Promise<Store | undefined> {
+    const [store] = await db.select().from(stores).where(eq(stores.id, id));
+    return store || undefined;
+  }
+
+  async createStore(store: InsertStore): Promise<Store> {
+    const [newStore] = await db.insert(stores).values(store).returning();
+    return newStore;
+  }
+
+  async getNearbyStores(latitude: number, longitude: number, radiusKm = 10): Promise<StoreWithInventory[]> {
+    // Simple distance calculation for now - in production would use PostGIS
+    const allStores = await db.select().from(stores);
+    const nearbyStores: StoreWithInventory[] = [];
+
+    for (const store of allStores) {
+      const distance = this.calculateDistance(
+        latitude, longitude,
+        parseFloat(store.latitude), parseFloat(store.longitude)
+      );
+
+      if (distance <= radiusKm) {
+        const storeInventories = await db
+          .select({
+            id: storeInventory.id,
+            storeId: storeInventory.storeId,
+            productId: storeInventory.productId,
+            quantity: storeInventory.quantity,
+            status: storeInventory.status,
+            lastUpdated: storeInventory.lastUpdated,
+            product: products
+          })
+          .from(storeInventory)
+          .innerJoin(products, eq(storeInventory.productId, products.id))
+          .where(eq(storeInventory.storeId, store.id));
+
+        nearbyStores.push({
+          ...store,
+          inventory: storeInventories,
+          distance
+        });
+      }
+    }
+
+    return nearbyStores.sort((a, b) => (a.distance || 0) - (b.distance || 0));
   }
 
   private calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
-    const R = 6371; // Earth's radius in kilometers
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const R = 6371; // Earth's radius in km
+    const dLat = this.deg2rad(lat2 - lat1);
+    const dLon = this.deg2rad(lon2 - lon1);
     const a = 
       Math.sin(dLat/2) * Math.sin(dLat/2) +
-      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+      Math.cos(this.deg2rad(lat1)) * Math.cos(this.deg2rad(lat2)) * 
       Math.sin(dLon/2) * Math.sin(dLon/2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
     return R * c;
   }
 
-  async getStores(): Promise<Store[]> {
-    return Array.from(this.stores.values());
-  }
-
-  async getStore(id: string): Promise<Store | undefined> {
-    return this.stores.get(id);
-  }
-
-  async createStore(store: InsertStore): Promise<Store> {
-    const id = randomUUID();
-    const storeEntity: Store = { ...store, id };
-    this.stores.set(id, storeEntity);
-    return storeEntity;
-  }
-
-  async getNearbyStores(latitude: number, longitude: number, radiusKm: number = 50): Promise<StoreWithInventory[]> {
-    const stores = Array.from(this.stores.values());
-    const nearbyStores = stores
-      .map(store => {
-        const distance = this.calculateDistance(
-          latitude, 
-          longitude, 
-          parseFloat(store.latitude), 
-          parseFloat(store.longitude)
-        );
-        return { ...store, distance };
-      })
-      .filter(store => store.distance <= radiusKm)
-      .sort((a, b) => a.distance - b.distance);
-
-    const storesWithInventory = await Promise.all(
-      nearbyStores.map(async store => {
-        const inventory = await this.getStoreInventory(store.id);
-        const inventoryWithProducts = await Promise.all(
-          inventory.map(async inv => {
-            const product = await this.getProduct(inv.productId);
-            return { ...inv, product: product! };
-          })
-        );
-        return { ...store, inventory: inventoryWithProducts };
-      })
-    );
-
-    return storesWithInventory;
+  private deg2rad(deg: number): number {
+    return deg * (Math.PI/180);
   }
 
   async getProducts(): Promise<Product[]> {
-    return Array.from(this.products.values());
+    return await db.select().from(products);
   }
 
   async getProduct(id: string): Promise<Product | undefined> {
-    return this.products.get(id);
+    const [product] = await db.select().from(products).where(eq(products.id, id));
+    return product || undefined;
   }
 
   async createProduct(product: InsertProduct): Promise<Product> {
-    const id = randomUUID();
-    const productEntity: Product = { ...product, id };
-    this.products.set(id, productEntity);
-    return productEntity;
+    const [newProduct] = await db.insert(products).values(product).returning();
+    return newProduct;
   }
 
   async searchProducts(query: string, category?: string): Promise<ProductWithAvailability[]> {
-    const products = Array.from(this.products.values());
-    let filteredProducts = products.filter(product => 
-      product.name.toLowerCase().includes(query.toLowerCase()) ||
-      product.description?.toLowerCase().includes(query.toLowerCase())
-    );
+    const whereClause = category 
+      ? and(like(products.name, `%${query}%`), eq(products.category, category))
+      : like(products.name, `%${query}%`);
 
-    if (category && category !== "all") {
-      filteredProducts = filteredProducts.filter(product => product.category === category);
-    }
+    const matchingProducts = await db
+      .select()
+      .from(products)
+      .where(whereClause);
+    const productsWithAvailability: ProductWithAvailability[] = [];
 
-    const productsWithAvailability = await Promise.all(
-      filteredProducts.map(async product => {
-        const availability = await this.getProductAvailability(product.id);
-        const stores = availability.map(inv => ({
+    for (const product of matchingProducts) {
+      const availability = await this.getProductAvailability(product.id);
+      const recentReports = await db
+        .select()
+        .from(stockReports)
+        .where(eq(stockReports.productId, product.id))
+        .orderBy(desc(stockReports.createdAt))
+        .limit(5);
+
+      productsWithAvailability.push({
+        ...product,
+        stores: availability.map(inv => ({
           ...inv.store,
-          inventory: inv,
-          distance: 0.3 + Math.random() * 2 // Mock distance for demo
-        }));
-
-        const recentReports = Array.from(this.stockReports.values())
-          .filter(report => report.productId === product.id)
-          .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-          .slice(0, 5);
-
-        return {
-          ...product,
-          stores,
-          recentReports
-        };
-      })
-    );
+          inventory: {
+            id: inv.id,
+            storeId: inv.storeId,
+            productId: inv.productId,
+            quantity: inv.quantity,
+            status: inv.status,
+            lastUpdated: inv.lastUpdated
+          }
+        })),
+        recentReports
+      });
+    }
 
     return productsWithAvailability;
   }
 
   async getProductsByCategory(category: string): Promise<Product[]> {
-    const products = Array.from(this.products.values());
-    return products.filter(product => product.category === category);
+    return await db.select().from(products).where(eq(products.category, category));
   }
 
   async getStoreInventory(storeId: string): Promise<StoreInventory[]> {
-    const inventory = Array.from(this.inventory.values());
-    return inventory.filter(inv => inv.storeId === storeId);
+    return await db.select().from(storeInventory).where(eq(storeInventory.storeId, storeId));
   }
 
   async updateInventory(inventory: InsertStoreInventory): Promise<StoreInventory> {
-    const existing = Array.from(this.inventory.values())
-      .find(inv => inv.storeId === inventory.storeId && inv.productId === inventory.productId);
-
-    if (existing) {
-      const updated: StoreInventory = {
-        ...existing,
-        ...inventory,
-        lastUpdated: new Date()
-      };
-      this.inventory.set(existing.id, updated);
-      return updated;
-    } else {
-      const id = randomUUID();
-      const newInventory: StoreInventory = {
-        ...inventory,
-        id,
-        quantity: inventory.quantity ?? 0,
-        lastUpdated: new Date()
-      };
-      this.inventory.set(id, newInventory);
-      return newInventory;
-    }
+    const [updated] = await db
+      .insert(storeInventory)
+      .values(inventory)
+      .onConflictDoUpdate({
+        target: [storeInventory.storeId, storeInventory.productId],
+        set: {
+          quantity: inventory.quantity,
+          status: inventory.status,
+          lastUpdated: sql`now()`
+        }
+      })
+      .returning();
+    
+    return updated;
   }
 
   async getProductAvailability(productId: string): Promise<(StoreInventory & { store: Store })[]> {
-    const inventory = Array.from(this.inventory.values());
-    const productInventory = inventory.filter(inv => inv.productId === productId);
-    
-    return await Promise.all(
-      productInventory.map(async inv => {
-        const store = await this.getStore(inv.storeId);
-        return { ...inv, store: store! };
+    const availability = await db
+      .select({
+        id: storeInventory.id,
+        storeId: storeInventory.storeId,
+        productId: storeInventory.productId,
+        quantity: storeInventory.quantity,
+        status: storeInventory.status,
+        lastUpdated: storeInventory.lastUpdated,
+        store: stores
       })
-    );
+      .from(storeInventory)
+      .innerJoin(stores, eq(storeInventory.storeId, stores.id))
+      .where(eq(storeInventory.productId, productId));
+
+    return availability;
   }
 
   async getStockReports(): Promise<StockReport[]> {
-    return Array.from(this.stockReports.values());
+    return await db.select().from(stockReports).orderBy(desc(stockReports.createdAt));
   }
 
   async createStockReport(report: InsertStockReport): Promise<StockReport> {
-    const id = randomUUID();
-    const reportEntity: StockReport = {
+    const [newReport] = await db.insert(stockReports).values({
       ...report,
-      id,
-      content: report.content ?? null,
-      createdAt: new Date(),
       upvotes: 0,
       isVerified: false
-    };
-    this.stockReports.set(id, reportEntity);
-    return reportEntity;
+    }).returning();
+    return newReport;
   }
 
-  async getRecentReports(limit: number = 10): Promise<(StockReport & { store: Store; product: Product })[]> {
-    const reports = Array.from(this.stockReports.values())
-      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-      .slice(0, limit);
-
-    return await Promise.all(
-      reports.map(async report => {
-        const store = await this.getStore(report.storeId);
-        const product = await this.getProduct(report.productId);
-        return { ...report, store: store!, product: product! };
+  async getRecentReports(limit = 10): Promise<(StockReport & { store: Store; product: Product })[]> {
+    const reports = await db
+      .select({
+        id: stockReports.id,
+        storeId: stockReports.storeId,
+        productId: stockReports.productId,
+        reportedBy: stockReports.reportedBy,
+        status: stockReports.status,
+        content: stockReports.content,
+        isVerified: stockReports.isVerified,
+        upvotes: stockReports.upvotes,
+        createdAt: stockReports.createdAt,
+        store: stores,
+        product: products
       })
-    );
+      .from(stockReports)
+      .innerJoin(stores, eq(stockReports.storeId, stores.id))
+      .innerJoin(products, eq(stockReports.productId, products.id))
+      .orderBy(desc(stockReports.createdAt))
+      .limit(limit);
+
+    return reports;
   }
 
   async upvoteReport(reportId: string): Promise<void> {
-    const report = this.stockReports.get(reportId);
-    if (report) {
-      const updated = { ...report, upvotes: (report.upvotes || 0) + 1 };
-      this.stockReports.set(reportId, updated);
-    }
+    await db
+      .update(stockReports)
+      .set({ upvotes: sql`${stockReports.upvotes} + 1` })
+      .where(eq(stockReports.id, reportId));
   }
 
   async getCategories(): Promise<Category[]> {
-    return Array.from(this.categories.values());
+    return await db.select().from(categories);
   }
 
   async createCategory(category: InsertCategory): Promise<Category> {
-    const id = randomUUID();
-    const categoryEntity: Category = { ...category, id };
-    this.categories.set(id, categoryEntity);
-    return categoryEntity;
+    const [newCategory] = await db.insert(categories).values(category).returning();
+    return newCategory;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
