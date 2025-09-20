@@ -1,12 +1,19 @@
 import { useQuery } from "@tanstack/react-query";
 import BottomNavigation from "@/components/bottom-navigation";
 import StoreCard from "@/components/store-card";
+import { useLocation } from "@/contexts/location-context";
 import { StoreWithInventory } from "@shared/schema";
 import { MapPin, Navigation } from "lucide-react";
 
 export default function Map() {
+  const { location } = useLocation();
+  
   const { data: nearbyStores = [], isLoading } = useQuery<StoreWithInventory[]>({
-    queryKey: ["/api/stores/nearby?lat=37.7749&lng=-122.4194&radius=50"], // San Francisco coordinates
+    queryKey: ["/api/stores/nearby", location.lat, location.lng],
+    queryFn: async () => {
+      const response = await fetch(`/api/stores/nearby?lat=${location.lat}&lng=${location.lng}&radius=50`);
+      return response.json();
+    }
   });
 
   return (

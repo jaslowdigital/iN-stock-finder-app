@@ -6,6 +6,8 @@ import ProductCard from "@/components/product-card";
 import BottomNavigation from "@/components/bottom-navigation";
 import FloatingActionButton from "@/components/floating-action-button";
 import StockReportModal from "@/components/stock-report-modal";
+import LocationSelector from "@/components/location-selector";
+import { useLocation } from "@/contexts/location-context";
 import { ProductWithAvailability } from "@shared/schema";
 import { MapPin, Bell, User } from "lucide-react";
 
@@ -13,7 +15,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [showReportModal, setShowReportModal] = useState(false);
-  const [userLocation, setUserLocation] = useState("San Francisco, CA");
+  const { location, setLocation } = useLocation();
 
   const { data: searchResults = [], isLoading } = useQuery<ProductWithAvailability[]>({
     queryKey: ["/api/products/search", searchQuery, selectedCategory],
@@ -49,6 +51,10 @@ export default function Home() {
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
+  };
+
+  const handleLocationChange = (newLocation: { city: string; state: string; lat: number; lng: number }) => {
+    setLocation(newLocation);
   };
 
   return (
@@ -91,19 +97,13 @@ export default function Home() {
         {/* Location Header */}
         <div className="px-4 py-3 bg-secondary/50">
           <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <MapPin className="h-4 w-4 text-primary mr-2" />
-              <span className="text-sm font-medium" data-testid="text-location">{userLocation}</span>
-              <span className="text-xs text-muted-foreground ml-2">
-                (12 stores nearby)
-              </span>
-            </div>
-            <button 
-              className="text-sm text-primary font-medium hover:underline"
-              data-testid="button-change-location"
-            >
-              Change
-            </button>
+            <LocationSelector
+              currentLocation={`${location.city}, ${location.state}`}
+              onLocationChange={handleLocationChange}
+            />
+            <span className="text-xs text-muted-foreground">
+              (stores nearby)
+            </span>
           </div>
         </div>
 

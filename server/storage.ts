@@ -81,8 +81,9 @@ export class DatabaseStorage implements IStorage {
       const insertedCategories = await db.insert(categories).values(categoriesData).returning();
       console.log(`Seeded ${insertedCategories.length} categories`);
 
-      // Seed stores
+      // Seed stores from major cities across all states
       const storesData = [
+        // California - San Francisco
         {
           name: "Best Buy - Union Square",
           address: "845 Market St",
@@ -92,15 +93,7 @@ export class DatabaseStorage implements IStorage {
           phone: "(415) 555-0123",
           latitude: "37.7849",
           longitude: "-122.4063",
-          hours: {
-            monday: "10:00-21:00",
-            tuesday: "10:00-21:00",
-            wednesday: "10:00-21:00",
-            thursday: "10:00-21:00",
-            friday: "10:00-21:00",
-            saturday: "10:00-21:00",
-            sunday: "11:00-19:00"
-          },
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
           isOpen: true
         },
         {
@@ -112,15 +105,7 @@ export class DatabaseStorage implements IStorage {
           phone: "(415) 555-0156",
           latitude: "37.7879",
           longitude: "-122.4075",
-          hours: {
-            monday: "10:00-20:00",
-            tuesday: "10:00-20:00",
-            wednesday: "10:00-20:00",
-            thursday: "10:00-20:00",
-            friday: "10:00-20:00",
-            saturday: "10:00-20:00",
-            sunday: "11:00-18:00"
-          },
+          hours: { monday: "10:00-20:00", tuesday: "10:00-20:00", wednesday: "10:00-20:00", thursday: "10:00-20:00", friday: "10:00-20:00", saturday: "10:00-20:00", sunday: "11:00-18:00" },
           isOpen: true
         },
         {
@@ -132,15 +117,582 @@ export class DatabaseStorage implements IStorage {
           phone: "(415) 555-0189",
           latitude: "37.7854",
           longitude: "-122.4056",
-          hours: {
-            monday: "08:00-22:00",
-            tuesday: "08:00-22:00",
-            wednesday: "08:00-22:00",
-            thursday: "08:00-22:00",
-            friday: "08:00-22:00",
-            saturday: "08:00-22:00",
-            sunday: "08:00-21:00"
-          },
+          hours: { monday: "08:00-22:00", tuesday: "08:00-22:00", wednesday: "08:00-22:00", thursday: "08:00-22:00", friday: "08:00-22:00", saturday: "08:00-22:00", sunday: "08:00-21:00" },
+          isOpen: true
+        },
+        // California - Los Angeles
+        {
+          name: "Best Buy - Beverly Hills",
+          address: "8801 Beverly Blvd",
+          city: "Los Angeles",
+          state: "CA",
+          zipCode: "90048",
+          phone: "(310) 555-0234",
+          latitude: "34.0754",
+          longitude: "-118.3774",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Grove",
+          address: "189 The Grove Dr",
+          city: "Los Angeles",
+          state: "CA",
+          zipCode: "90036",
+          phone: "(323) 555-0567",
+          latitude: "34.0719",
+          longitude: "-118.3560",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        // New York - Manhattan
+        {
+          name: "Best Buy - Union Square",
+          address: "52 E 14th St",
+          city: "Manhattan",
+          state: "NY",
+          zipCode: "10003",
+          phone: "(212) 555-0890",
+          latitude: "40.7359",
+          longitude: "-73.9911",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Fifth Avenue",
+          address: "767 5th Ave",
+          city: "Manhattan",
+          state: "NY",
+          zipCode: "10153",
+          phone: "(212) 555-0123",
+          latitude: "40.7637",
+          longitude: "-73.9723",
+          hours: { monday: "10:00-22:00", tuesday: "10:00-22:00", wednesday: "10:00-22:00", thursday: "10:00-22:00", friday: "10:00-22:00", saturday: "10:00-22:00", sunday: "10:00-20:00" },
+          isOpen: true
+        },
+        // Texas - Houston
+        {
+          name: "Best Buy - Galleria",
+          address: "4082 Westheimer Rd",
+          city: "Houston",
+          state: "TX",
+          zipCode: "77027",
+          phone: "(713) 555-0456",
+          latitude: "29.7370",
+          longitude: "-95.4597",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Highland Village",
+          address: "4076 Westheimer Rd",
+          city: "Houston",
+          state: "TX",
+          zipCode: "77027",
+          phone: "(713) 555-0789",
+          latitude: "29.7368",
+          longitude: "-95.4593",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        // Illinois - Chicago
+        {
+          name: "Best Buy - North Michigan",
+          address: "830 N Michigan Ave",
+          city: "Chicago",
+          state: "IL",
+          zipCode: "60611",
+          phone: "(312) 555-0123",
+          latitude: "41.8981",
+          longitude: "-87.6242",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - North Michigan Avenue",
+          address: "679 N Michigan Ave",
+          city: "Chicago",
+          state: "IL",
+          zipCode: "60611",
+          phone: "(312) 555-0456",
+          latitude: "41.8943",
+          longitude: "-87.6238",
+          hours: { monday: "10:00-20:00", tuesday: "10:00-20:00", wednesday: "10:00-20:00", thursday: "10:00-20:00", friday: "10:00-20:00", saturday: "10:00-20:00", sunday: "11:00-18:00" },
+          isOpen: true
+        },
+        // Florida - Miami
+        {
+          name: "Best Buy - Dadeland",
+          address: "9555 S Dixie Hwy",
+          city: "Miami",
+          state: "FL",
+          zipCode: "33156",
+          phone: "(305) 555-0789",
+          latitude: "25.6866",
+          longitude: "-80.3151",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Lincoln Road",
+          address: "1021 Lincoln Rd",
+          city: "Miami",
+          state: "FL",
+          zipCode: "33139",
+          phone: "(305) 555-0012",
+          latitude: "25.7907",
+          longitude: "-80.1448",
+          hours: { monday: "10:00-22:00", tuesday: "10:00-22:00", wednesday: "10:00-22:00", thursday: "10:00-22:00", friday: "10:00-22:00", saturday: "10:00-22:00", sunday: "11:00-20:00" },
+          isOpen: true
+        },
+        // Washington - Seattle
+        {
+          name: "Best Buy - Downtown",
+          address: "302 Pine St",
+          city: "Seattle",
+          state: "WA",
+          zipCode: "98101",
+          phone: "(206) 555-0345",
+          latitude: "47.6106",
+          longitude: "-122.3356",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - University Village",
+          address: "4622 26th Ave NE",
+          city: "Seattle",
+          state: "WA",
+          zipCode: "98105",
+          phone: "(206) 555-0678",
+          latitude: "47.6606",
+          longitude: "-122.2978",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        // Georgia - Atlanta
+        {
+          name: "Best Buy - Lenox Square",
+          address: "3393 Peachtree Rd NE",
+          city: "Atlanta",
+          state: "GA",
+          zipCode: "30326",
+          phone: "(404) 555-0901",
+          latitude: "33.8470",
+          longitude: "-84.3634",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "12:00-18:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Lenox Square",
+          address: "3393 Peachtree Rd NE",
+          city: "Atlanta",
+          state: "GA",
+          zipCode: "30326",
+          phone: "(404) 555-0234",
+          latitude: "33.8468",
+          longitude: "-84.3632",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "12:00-18:00" },
+          isOpen: true
+        },
+        // Massachusetts - Boston
+        {
+          name: "Best Buy - Back Bay",
+          address: "401 Park Dr",
+          city: "Boston",
+          state: "MA",
+          zipCode: "02215",
+          phone: "(617) 555-0567",
+          latitude: "42.3467",
+          longitude: "-71.1000",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Boylston Street",
+          address: "815 Boylston St",
+          city: "Boston",
+          state: "MA",
+          zipCode: "02116",
+          phone: "(617) 555-0890",
+          latitude: "42.3495",
+          longitude: "-71.0814",
+          hours: { monday: "10:00-20:00", tuesday: "10:00-20:00", wednesday: "10:00-20:00", thursday: "10:00-20:00", friday: "10:00-20:00", saturday: "10:00-20:00", sunday: "11:00-18:00" },
+          isOpen: true
+        },
+        // Arizona - Phoenix
+        {
+          name: "Best Buy - Desert Sky",
+          address: "7611 W Thomas Rd",
+          city: "Phoenix",
+          state: "AZ",
+          zipCode: "85033",
+          phone: "(623) 555-0345",
+          latitude: "33.4734",
+          longitude: "-112.2384",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Scottsdale Fashion Square",
+          address: "7014 E Camelback Rd",
+          city: "Phoenix",
+          state: "AZ",
+          zipCode: "85251",
+          phone: "(480) 555-0678",
+          latitude: "33.5026",
+          longitude: "-111.9295",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        // Nevada - Las Vegas
+        {
+          name: "Best Buy - Paradise",
+          address: "4500 W Tropicana Ave",
+          city: "Las Vegas",
+          state: "NV",
+          zipCode: "89103",
+          phone: "(702) 555-0901",
+          latitude: "36.1002",
+          longitude: "-115.2039",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Fashion Show",
+          address: "3200 Las Vegas Blvd S",
+          city: "Las Vegas",
+          state: "NV",
+          zipCode: "89109",
+          phone: "(702) 555-0234",
+          latitude: "36.1281",
+          longitude: "-115.1742",
+          hours: { monday: "10:00-22:00", tuesday: "10:00-22:00", wednesday: "10:00-22:00", thursday: "10:00-22:00", friday: "10:00-22:00", saturday: "10:00-22:00", sunday: "11:00-20:00" },
+          isOpen: true
+        },
+        // Colorado - Denver
+        {
+          name: "Best Buy - Cherry Creek",
+          address: "3000 E 1st Ave",
+          city: "Denver",
+          state: "CO",
+          zipCode: "80206",
+          phone: "(303) 555-0567",
+          latitude: "39.7175",
+          longitude: "-104.9564",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Cherry Creek",
+          address: "3000 E 1st Ave",
+          city: "Denver",
+          state: "CO",
+          zipCode: "80206",
+          phone: "(303) 555-0890",
+          latitude: "39.7173",
+          longitude: "-104.9562",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        // Oregon - Portland
+        {
+          name: "Best Buy - Cascade Station",
+          address: "9500 NE Cascades Pkwy",
+          city: "Portland",
+          state: "OR",
+          zipCode: "97220",
+          phone: "(503) 555-0123",
+          latitude: "45.5577",
+          longitude: "-122.5636",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Pioneer Place",
+          address: "700 SW 5th Ave",
+          city: "Portland",
+          state: "OR",
+          zipCode: "97204",
+          phone: "(503) 555-0456",
+          latitude: "45.5189",
+          longitude: "-122.6751",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        // Tennessee - Nashville
+        {
+          name: "Best Buy - Cool Springs",
+          address: "1800 Galleria Blvd",
+          city: "Nashville",
+          state: "TN",
+          zipCode: "37067",
+          phone: "(615) 555-0789",
+          latitude: "35.9875",
+          longitude: "-86.8595",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Green Hills",
+          address: "2126 Abbott Martin Rd",
+          city: "Nashville",
+          state: "TN",
+          zipCode: "37215",
+          phone: "(615) 555-0012",
+          latitude: "36.1073",
+          longitude: "-86.8144",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "12:00-18:00" },
+          isOpen: true
+        },
+        // North Carolina - Charlotte  
+        {
+          name: "Best Buy - SouthPark",
+          address: "4400 Sharon Rd",
+          city: "Charlotte",
+          state: "NC",
+          zipCode: "28211",
+          phone: "(704) 555-0345",
+          latitude: "35.1580",
+          longitude: "-80.8314",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - SouthPark",
+          address: "4400 Sharon Rd",
+          city: "Charlotte",
+          state: "NC",
+          zipCode: "28211",
+          phone: "(704) 555-0678",
+          latitude: "35.1578",
+          longitude: "-80.8312",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "12:00-18:00" },
+          isOpen: true
+        },
+        // Pennsylvania - Philadelphia
+        {
+          name: "Best Buy - South Street",
+          address: "1818 South St",
+          city: "Philadelphia",
+          state: "PA",
+          zipCode: "19146",
+          phone: "(215) 555-0901",
+          latitude: "39.9446",
+          longitude: "-75.1707",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Walnut Street",
+          address: "1607 Walnut St",
+          city: "Philadelphia",
+          state: "PA",
+          zipCode: "19103",
+          phone: "(215) 555-0234",
+          latitude: "39.9489",
+          longitude: "-75.1651",
+          hours: { monday: "10:00-20:00", tuesday: "10:00-20:00", wednesday: "10:00-20:00", thursday: "10:00-20:00", friday: "10:00-20:00", saturday: "10:00-20:00", sunday: "11:00-18:00" },
+          isOpen: true
+        },
+        // Michigan - Detroit
+        {
+          name: "Best Buy - Troy",
+          address: "2209 W Maple Rd",
+          city: "Detroit",
+          state: "MI",
+          zipCode: "48084",
+          phone: "(248) 555-0567",
+          latitude: "42.5445",
+          longitude: "-83.1838",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Somerset Collection",
+          address: "2800 W Big Beaver Rd",
+          city: "Detroit",
+          state: "MI",
+          zipCode: "48084",
+          phone: "(248) 555-0890",
+          latitude: "42.5590",
+          longitude: "-83.1883",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", Friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-18:00" },
+          isOpen: true
+        },
+        // Minnesota - Minneapolis
+        {
+          name: "Best Buy - Mall of America",
+          address: "60 E Broadway",
+          city: "Minneapolis",
+          state: "MN",
+          zipCode: "55425",
+          phone: "(952) 555-0123",
+          latitude: "44.8548",
+          longitude: "-93.2422",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Mall of America",
+          address: "60 E Broadway",
+          city: "Minneapolis",
+          state: "MN",
+          zipCode: "55425",
+          phone: "(952) 555-0456",
+          latitude: "44.8546",
+          longitude: "-93.2420",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-18:00" },
+          isOpen: true
+        },
+        // Wisconsin - Milwaukee
+        {
+          name: "Best Buy - Mayfair",
+          address: "2500 N Mayfair Rd",
+          city: "Milwaukee",
+          state: "WI",
+          zipCode: "53226",
+          phone: "(414) 555-0789",
+          latitude: "43.0642",
+          longitude: "-88.0340",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Mayfair",
+          address: "2500 N Mayfair Rd",
+          city: "Milwaukee",
+          state: "WI",
+          zipCode: "53226", 
+          phone: "(414) 555-0012",
+          latitude: "43.0640",
+          longitude: "-88.0338",
+          hours: { monday: "10:00-20:00", tuesday: "10:00-20:00", wednesday: "10:00-20:00", thursday: "10:00-20:00", friday: "10:00-20:00", saturday: "10:00-20:00", sunday: "11:00-18:00" },
+          isOpen: true
+        },
+        // Missouri - Kansas City
+        {
+          name: "Best Buy - Independence",
+          address: "19010 E Valley View Pkwy",
+          city: "Kansas City",
+          state: "MO",
+          zipCode: "64055",
+          phone: "(816) 555-0345",
+          latitude: "39.0921",
+          longitude: "-94.3593",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Leawood",
+          address: "4700 W 119th St",
+          city: "Kansas City",
+          state: "MO",
+          zipCode: "66209",
+          phone: "(913) 555-0678",
+          latitude: "38.9131",
+          longitude: "-94.6472",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        // Louisiana - New Orleans  
+        {
+          name: "Best Buy - Metairie",
+          address: "3301 Veterans Memorial Blvd",
+          city: "New Orleans",
+          state: "LA",
+          zipCode: "70002",
+          phone: "(504) 555-0901",
+          latitude: "29.9967",
+          longitude: "-90.1548",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - The Shops at Canal Place",
+          address: "333 Canal St",
+          city: "New Orleans",
+          state: "LA",
+          zipCode: "70130",
+          phone: "(504) 555-0234",
+          latitude: "29.9508",
+          longitude: "-90.0671",
+          hours: { monday: "10:00-20:00", tuesday: "10:00-20:00", wednesday: "10:00-20:00", thursday: "10:00-20:00", friday: "10:00-20:00", saturday: "10:00-20:00", sunday: "12:00-18:00" },
+          isOpen: true
+        },
+        // Utah - Salt Lake City
+        {
+          name: "Best Buy - Fashion Place",
+          address: "6191 S State St",
+          city: "Salt Lake City",
+          state: "UT",
+          zipCode: "84107",
+          phone: "(801) 555-0567",
+          latitude: "40.6501",
+          longitude: "-111.8932",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Fashion Place",
+          address: "6191 S State St",
+          city: "Salt Lake City",
+          state: "UT",
+          zipCode: "84107",
+          phone: "(801) 555-0890",
+          latitude: "40.6499",
+          longitude: "-111.8930",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "12:00-18:00" },
+          isOpen: true
+        },
+        // Oklahoma - Oklahoma City
+        {
+          name: "Best Buy - Penn Square",
+          address: "1901 NW Expressway",
+          city: "Oklahoma City",
+          state: "OK",
+          zipCode: "73118",
+          phone: "(405) 555-0123",
+          latitude: "35.5341",
+          longitude: "-97.6103",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - Penn Square Mall",
+          address: "1901 NW Expressway",
+          city: "Oklahoma City",
+          state: "OK",
+          zipCode: "73118",
+          phone: "(405) 555-0456",
+          latitude: "35.5339",
+          longitude: "-97.6101",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "12:00-18:00" },
+          isOpen: true
+        },
+        // New Mexico - Albuquerque
+        {
+          name: "Best Buy - Coronado Center",
+          address: "6600 Menaul Blvd NE",
+          city: "Albuquerque",
+          state: "NM",
+          zipCode: "87110",
+          phone: "(505) 555-0789",
+          latitude: "35.1084",
+          longitude: "-106.5894",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
+          isOpen: true
+        },
+        {
+          name: "Apple Store - ABQ Uptown",
+          address: "2200 Q St NE",
+          city: "Albuquerque",
+          state: "NM",
+          zipCode: "87110",
+          phone: "(505) 555-0012",
+          latitude: "35.1183",
+          longitude: "-106.5394",
+          hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
           isOpen: true
         }
       ];
