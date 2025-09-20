@@ -695,6 +695,324 @@ export class DatabaseStorage implements IStorage {
           longitude: "-106.5394",
           hours: { monday: "10:00-21:00", tuesday: "10:00-21:00", wednesday: "10:00-21:00", thursday: "10:00-21:00", friday: "10:00-21:00", saturday: "10:00-21:00", sunday: "11:00-19:00" },
           isOpen: true
+        },
+        
+        // GROCERY STORES NATIONWIDE
+        
+        // California - Major Grocery Chains
+        {
+          name: "Walmart Supercenter - San Francisco",
+          address: "735 Gateway Blvd",
+          city: "San Francisco",
+          state: "CA",
+          zipCode: "94080",
+          phone: "(650) 555-0100",
+          latitude: "37.6624",
+          longitude: "-122.4661",
+          hours: { monday: "06:00-23:00", tuesday: "06:00-23:00", wednesday: "06:00-23:00", thursday: "06:00-23:00", friday: "06:00-23:00", saturday: "06:00-23:00", sunday: "06:00-23:00" },
+          isOpen: true
+        },
+        {
+          name: "Safeway - Mission District",
+          address: "2020 Market St",
+          city: "San Francisco", 
+          state: "CA",
+          zipCode: "94114",
+          phone: "(415) 555-0200",
+          latitude: "37.7672",
+          longitude: "-122.4297",
+          hours: { monday: "05:00-01:00", tuesday: "05:00-01:00", wednesday: "05:00-01:00", thursday: "05:00-01:00", friday: "05:00-01:00", saturday: "05:00-01:00", sunday: "05:00-01:00" },
+          isOpen: true
+        },
+        {
+          name: "Whole Foods Market - SOMA",
+          address: "399 4th St",
+          city: "San Francisco",
+          state: "CA",
+          zipCode: "94107",
+          phone: "(415) 555-0300",
+          latitude: "37.7816",
+          longitude: "-122.4052",
+          hours: { monday: "07:00-22:00", tuesday: "07:00-22:00", wednesday: "07:00-22:00", thursday: "07:00-22:00", friday: "07:00-22:00", saturday: "07:00-22:00", sunday: "08:00-21:00" },
+          isOpen: true
+        },
+        {
+          name: "Kroger - Los Angeles",
+          address: "8150 Santa Monica Blvd",
+          city: "Los Angeles",
+          state: "CA", 
+          zipCode: "90046",
+          phone: "(323) 555-0400",
+          latitude: "34.0901",
+          longitude: "-118.3712",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        
+        // New York - Major Grocery Chains
+        {
+          name: "Walmart Neighborhood Market - Manhattan",
+          address: "517 E 117th St",
+          city: "Manhattan",
+          state: "NY",
+          zipCode: "10029",
+          phone: "(212) 555-0500",
+          latitude: "40.7978",
+          longitude: "-73.9442",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        {
+          name: "Whole Foods Market - Union Square",
+          address: "4 Union Square S",
+          city: "Manhattan",
+          state: "NY",
+          zipCode: "10003",
+          phone: "(212) 555-0600",
+          latitude: "40.7359",
+          longitude: "-73.9906",
+          hours: { monday: "07:00-23:00", tuesday: "07:00-23:00", Wednesday: "07:00-23:00", thursday: "07:00-23:00", friday: "07:00-23:00", saturday: "07:00-23:00", sunday: "08:00-22:00" },
+          isOpen: true
+        },
+        {
+          name: "Key Food - East Village",
+          address: "52 Avenue B",
+          city: "Manhattan",
+          state: "NY",
+          zipCode: "10009",
+          phone: "(212) 555-0700",
+          latitude: "40.7247",
+          longitude: "-73.9833",
+          hours: { monday: "07:00-23:00", tuesday: "07:00-23:00", wednesday: "07:00-23:00", thursday: "07:00-23:00", friday: "07:00-23:00", saturday: "07:00-23:00", sunday: "08:00-22:00" },
+          isOpen: true
+        },
+        
+        // Texas - Major Grocery Chains
+        {
+          name: "H-E-B - Houston",
+          address: "4121 San Felipe St",
+          city: "Houston", 
+          state: "TX",
+          zipCode: "77027",
+          phone: "(713) 555-0800",
+          latitude: "29.7437",
+          longitude: "-95.4329",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        {
+          name: "Kroger - Houston Galleria",
+          address: "3300 Chimney Rock Rd",
+          city: "Houston",
+          state: "TX",
+          zipCode: "77056",
+          phone: "(713) 555-0900",
+          latitude: "29.7372",
+          longitude: "-95.4602",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        {
+          name: "Whole Foods Market - River Oaks",
+          address: "2955 Kirby Dr",
+          city: "Houston",
+          state: "TX",
+          zipCode: "77098", 
+          phone: "(713) 555-1000",
+          latitude: "29.7368",
+          longitude: "-95.4145",
+          hours: { monday: "07:00-22:00", tuesday: "07:00-22:00", wednesday: "07:00-22:00", thursday: "07:00-22:00", friday: "07:00-22:00", saturday: "07:00-22:00", sunday: "08:00-21:00" },
+          isOpen: true
+        },
+        
+        // Illinois - Major Grocery Chains
+        {
+          name: "Jewel-Osco - Chicago Loop",
+          address: "1224 S Wabash Ave",
+          city: "Chicago",
+          state: "IL",
+          zipCode: "60605",
+          phone: "(312) 555-1100",
+          latitude: "41.8676",
+          longitude: "-87.6256",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        {
+          name: "Whole Foods Market - River North",
+          address: "30 W Huron St",
+          city: "Chicago",
+          state: "IL", 
+          zipCode: "60654",
+          phone: "(312) 555-1200",
+          latitude: "41.8947",
+          longitude: "-87.6297",
+          hours: { monday: "07:00-22:00", tuesday: "07:00-22:00", wednesday: "07:00-22:00", thursday: "07:00-22:00", friday: "07:00-22:00", saturday: "07:00-22:00", sunday: "08:00-21:00" },
+          isOpen: true
+        },
+        {
+          name: "Mariano's - Chicago",
+          address: "40 S State St", 
+          city: "Chicago",
+          state: "IL",
+          zipCode: "60603",
+          phone: "(312) 555-1300",
+          latitude: "41.8819",
+          longitude: "-87.6278",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        
+        // Florida - Major Grocery Chains
+        {
+          name: "Publix Super Market - Miami Beach",
+          address: "1045 Dade Blvd",
+          city: "Miami",
+          state: "FL",
+          zipCode: "33154",
+          phone: "(305) 555-1400",
+          latitude: "25.8687",
+          longitude: "-80.1419",
+          hours: { monday: "07:00-23:00", tuesday: "07:00-23:00", wednesday: "07:00-23:00", thursday: "07:00-23:00", friday: "07:00-23:00", saturday: "07:00-23:00", sunday: "07:00-22:00" },
+          isOpen: true
+        },
+        {
+          name: "Whole Foods Market - Brickell",
+          address: "1020 Biscayne Blvd",
+          city: "Miami",
+          state: "FL",
+          zipCode: "33132",
+          phone: "(305) 555-1500",
+          latitude: "25.7743",
+          longitude: "-80.1887",
+          hours: { monday: "07:00-22:00", tuesday: "07:00-22:00", wednesday: "07:00-22:00", thursday: "07:00-22:00", friday: "07:00-22:00", saturday: "07:00-22:00", sunday: "08:00-21:00" },
+          isOpen: true
+        },
+        {
+          name: "Winn-Dixie - Miami",
+          address: "6790 W Flagler St",
+          city: "Miami",
+          state: "FL",
+          zipCode: "33144",
+          phone: "(305) 555-1600",
+          latitude: "25.7731",
+          longitude: "-80.3067",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        
+        // Washington - Major Grocery Chains
+        {
+          name: "Safeway - Seattle Capitol Hill",
+          address: "1410 E John St",
+          city: "Seattle",
+          state: "WA",
+          zipCode: "98112",
+          phone: "(206) 555-1700",
+          latitude: "47.6192",
+          longitude: "-122.3151",
+          hours: { monday: "05:00-01:00", tuesday: "05:00-01:00", wednesday: "05:00-01:00", thursday: "05:00-01:00", friday: "05:00-01:00", saturday: "05:00-01:00", sunday: "05:00-01:00" },
+          isOpen: true
+        },
+        {
+          name: "QFC - Queen Anne",
+          address: "100 Mercer St",
+          city: "Seattle",
+          state: "WA",
+          zipCode: "98109",
+          phone: "(206) 555-1800",
+          latitude: "47.6246",
+          longitude: "-122.3563",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        {
+          name: "Whole Foods Market - South Lake Union",
+          address: "2210 Westlake Ave",
+          city: "Seattle", 
+          state: "WA",
+          zipCode: "98121",
+          phone: "(206) 555-1900",
+          latitude: "47.6174",
+          longitude: "-122.3389",
+          hours: { monday: "07:00-22:00", tuesday: "07:00-22:00", wednesday: "07:00-22:00", thursday: "07:00-22:00", friday: "07:00-22:00", saturday: "07:00-22:00", sunday: "08:00-21:00" },
+          isOpen: true
+        },
+        
+        // Georgia - Major Grocery Chains  
+        {
+          name: "Kroger - Midtown Atlanta",
+          address: "950 W Peachtree St NW",
+          city: "Atlanta",
+          state: "GA",
+          zipCode: "30309",
+          phone: "(404) 555-2000",
+          latitude: "33.7849",
+          longitude: "-84.3888",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        {
+          name: "Publix Super Market - Buckhead",
+          address: "3637 Peachtree Rd NE",
+          city: "Atlanta",
+          state: "GA",
+          zipCode: "30319",
+          phone: "(404) 555-2100",
+          latitude: "33.8484",
+          longitude: "-84.3694",
+          hours: { monday: "07:00-23:00", tuesday: "07:00-23:00", wednesday: "07:00-23:00", thursday: "07:00-23:00", friday: "07:00-23:00", saturday: "07:00-23:00", sunday: "07:00-22:00" },
+          isOpen: true
+        },
+        {
+          name: "Whole Foods Market - Ponce City Market",
+          address: "650 Ponce De Leon Ave NE",
+          city: "Atlanta",
+          state: "GA",
+          zipCode: "30308",
+          phone: "(404) 555-2200",
+          latitude: "33.7726",
+          longitude: "-84.3655",
+          hours: { monday: "07:00-22:00", tuesday: "07:00-22:00", wednesday: "07:00-22:00", thursday: "07:00-22:00", friday: "07:00-22:00", saturday: "07:00-22:00", sunday: "08:00-21:00" },
+          isOpen: true
+        },
+        
+        // Massachusetts - Major Grocery Chains
+        {
+          name: "Stop & Shop - Boston",
+          address: "181 Brighton Ave",
+          city: "Boston",
+          state: "MA",
+          zipCode: "02134",
+          phone: "(617) 555-2300",
+          latitude: "42.3530",
+          longitude: "-71.1376",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
+        },
+        {
+          name: "Whole Foods Market - Back Bay",
+          address: "181 Cambridge St", 
+          city: "Boston",
+          state: "MA",
+          zipCode: "02114",
+          phone: "(617) 555-2400",
+          latitude: "42.3613",
+          longitude: "-71.0685",
+          hours: { monday: "07:00-22:00", tuesday: "07:00-22:00", wednesday: "07:00-22:00", thursday: "07:00-22:00", friday: "07:00-22:00", saturday: "07:00-22:00", sunday: "08:00-21:00" },
+          isOpen: true
+        },
+        {
+          name: "Star Market - Fenway",
+          address: "33 Kilmarnock St",
+          city: "Boston",
+          state: "MA",
+          zipCode: "02215",
+          phone: "(617) 555-2500",
+          latitude: "42.3467",
+          longitude: "-71.1019",
+          hours: { monday: "06:00-24:00", tuesday: "06:00-24:00", wednesday: "06:00-24:00", thursday: "06:00-24:00", friday: "06:00-24:00", saturday: "06:00-24:00", sunday: "06:00-24:00" },
+          isOpen: true
         }
       ];
 
