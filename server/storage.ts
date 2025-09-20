@@ -1021,6 +1021,7 @@ export class DatabaseStorage implements IStorage {
 
       // Seed products
       const productsData = [
+        // Electronics Products
         {
           name: "iPhone 15 Pro 128GB",
           description: "Latest iPhone with A17 Pro chip, titanium design, and advanced camera system",
@@ -1042,6 +1043,96 @@ export class DatabaseStorage implements IStorage {
           reviewCount: 892,
           sku: "ASUSROG15",
           qrCode: "ASUSROG15-QR"
+        },
+        
+        // Grocery Products
+        {
+          name: "Coca-Cola Classic 12-Pack",
+          description: "Classic Coca-Cola soft drink, 12 fl oz cans, pack of 12",
+          category: "Grocery",
+          price: "6.99",
+          imageUrl: "/images/coca-cola-12pack.jpg",
+          rating: "4.5",
+          reviewCount: 2847,
+          sku: "COKE12PACK",
+          qrCode: "COKE12PACK-QR"
+        },
+        {
+          name: "Lay's Classic Potato Chips",
+          description: "America's favorite potato chips, classic flavor, 9.5 oz bag",
+          category: "Grocery",
+          price: "4.29",
+          imageUrl: "/images/lays-classic.jpg",
+          rating: "4.3",
+          reviewCount: 1456,
+          sku: "LAYSCLASSIC95",
+          qrCode: "LAYSCLASSIC95-QR"
+        },
+        {
+          name: "Tide Liquid Laundry Detergent",
+          description: "Original scent liquid laundry detergent, 64 fl oz, 32 loads",
+          category: "Grocery",
+          price: "12.97",
+          imageUrl: "/images/tide-original-64oz.jpg",
+          rating: "4.7",
+          reviewCount: 3924,
+          sku: "TIDEORIGINAL64",
+          qrCode: "TIDEORIGINAL64-QR"
+        },
+        {
+          name: "Wonder Bread Classic White",
+          description: "Classic white sandwich bread, 20 oz loaf, soft and fresh",
+          category: "Grocery",
+          price: "2.48",
+          imageUrl: "/images/wonder-bread-white.jpg",
+          rating: "4.1",
+          reviewCount: 892,
+          sku: "WONDERWHITE20",
+          qrCode: "WONDERWHITE20-QR"
+        },
+        {
+          name: "Cheerios Original Cereal",
+          description: "Heart healthy whole grain oat cereal, 12 oz box",
+          category: "Grocery",
+          price: "5.48",
+          imageUrl: "/images/cheerios-original.jpg",
+          rating: "4.6",
+          reviewCount: 2156,
+          sku: "CHEERIOSORIGINAL",
+          qrCode: "CHEERIOSORIGINAL-QR"
+        },
+        {
+          name: "Bananas - Organic",
+          description: "Fresh organic bananas, per pound",
+          category: "Grocery",
+          price: "1.28",
+          imageUrl: "/images/organic-bananas.jpg",
+          rating: "4.4",
+          reviewCount: 1678,
+          sku: "BANANAORGANIC",
+          qrCode: "BANANAORGANIC-QR"
+        },
+        {
+          name: "Milk - Whole Vitamin D",
+          description: "Fresh whole milk with vitamin D, 1 gallon",
+          category: "Grocery",
+          price: "3.78",
+          imageUrl: "/images/whole-milk-gallon.jpg",
+          rating: "4.2",
+          reviewCount: 2341,
+          sku: "WHOLEMILK1GAL",
+          qrCode: "WHOLEMILK1GAL-QR"
+        },
+        {
+          name: "Ground Beef 80/20",
+          description: "Fresh ground beef, 80% lean / 20% fat, 1 lb package",
+          category: "Grocery",
+          price: "5.98",
+          imageUrl: "/images/ground-beef-8020.jpg",
+          rating: "4.3",
+          reviewCount: 1234,
+          sku: "GROUNDBEEF8020",
+          qrCode: "GROUNDBEEF8020-QR"
         }
       ];
 

@@ -19,6 +19,17 @@ export default function Home() {
 
   const { data: searchResults = [], isLoading } = useQuery<ProductWithAvailability[]>({
     queryKey: ["/api/products/search", searchQuery, selectedCategory],
+    queryFn: async () => {
+      const params = new URLSearchParams({
+        q: searchQuery,
+        ...(selectedCategory !== "all" && { category: selectedCategory })
+      });
+      const response = await fetch(`/api/products/search?${params}`);
+      if (!response.ok) {
+        throw new Error('Failed to search products');
+      }
+      return response.json();
+    },
     enabled: searchQuery.length > 0,
   });
 
